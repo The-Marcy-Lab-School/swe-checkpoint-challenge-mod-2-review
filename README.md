@@ -1,4 +1,4 @@
-# Assignment 2.5.3 - Classes (Alternate)
+# SWE Checkpoint Challenge — Mod 2 Review
 
 - [Overview](#overview)
 - [Setup](#setup)
