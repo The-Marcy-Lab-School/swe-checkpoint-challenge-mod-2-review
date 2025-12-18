@@ -9,27 +9,9 @@ describe('Problem 1: Inheritance and Polymorphism - Notification System', () => 
       expect(notification.message).toBe("Hello!");
     });
 
-    test('Notification constructor sets timestamp to a Date object', () => {
-      const notification = new Notification("user@example.com", "Hello!");
-      expect(notification.timestamp).toBeInstanceOf(Date);
-    });
-
     test('Notification send() returns correct string', () => {
       const notification = new Notification("user@example.com", "Hello!");
-      expect(notification.send()).toBe("Sending notification to user@example.com: Hello!");
-    });
-
-    test('Notification getFormattedTimestamp() formats date as MM/DD/YYYY', () => {
-      const notification = new Notification("user@example.com", "Hello!");
-      // Override timestamp for predictable testing
-      notification.timestamp = new Date('2024-03-15');
-      expect(notification.getFormattedTimestamp()).toBe("03/15/2024");
-
-      notification.timestamp = new Date('2024-12-01');
-      expect(notification.getFormattedTimestamp()).toBe("12/01/2024");
-
-      notification.timestamp = new Date('2024-01-09');
-      expect(notification.getFormattedTimestamp()).toBe("01/09/2024");
+      expect(notification.send()).toBe("Notification sent to user@example.com: Hello!");
     });
   });
 
@@ -46,15 +28,9 @@ describe('Problem 1: Inheritance and Polymorphism - Notification System', () => 
       expect(email.subject).toBe("Order Update");
     });
 
-    test('EmailNotification send() returns overridden string with subject', () => {
+    test('EmailNotification send() returns correct string with subject', () => {
       const email = new EmailNotification("user@example.com", "Your order has shipped!", "Order Update");
-      expect(email.send()).toBe("Sending email to user@example.com with subject 'Order Update': Your order has shipped!");
-    });
-
-    test('EmailNotification inherits getFormattedTimestamp() from Notification', () => {
-      const email = new EmailNotification("user@example.com", "Welcome!", "Hello");
-      email.timestamp = new Date('2024-07-04');
-      expect(email.getFormattedTimestamp()).toBe("07/04/2024");
+      expect(email.send()).toBe("Notification sent to user@example.com: Your order has shipped! (Subject: Order Update)");
     });
   });
 
@@ -72,15 +48,9 @@ describe('Problem 1: Inheritance and Polymorphism - Notification System', () => 
       expect(push.badge).toBe(5);
     });
 
-    test('PushNotification send() returns overridden string with appName and badge', () => {
+    test('PushNotification send() returns correct string with appName and badge', () => {
       const push = new PushNotification("device_token_123", "You have a new message!", "ChatApp", 5);
-      expect(push.send()).toBe("Sending push from ChatApp to device_token_123: You have a new message! (Badge: 5)");
-    });
-
-    test('PushNotification inherits getFormattedTimestamp() from Notification', () => {
-      const push = new PushNotification("device_token", "New message!", "ChatApp", 5);
-      push.timestamp = new Date('2024-02-29');
-      expect(push.getFormattedTimestamp()).toBe("02/29/2024");
+      expect(push.send()).toBe("Notification sent to device_token_123: You have a new message! (App: ChatApp, Badge: 5)");
     });
   });
 
@@ -93,8 +63,8 @@ describe('Problem 1: Inheritance and Polymorphism - Notification System', () => 
       const sendMessages = notifications.map(notification => notification.send());
 
       expect(sendMessages).toEqual([
-        "Sending email to user@example.com with subject 'Welcome': Welcome to our platform!",
-        "Sending push from ChatApp to device_token: New message received (Badge: 3)"
+        "Notification sent to user@example.com: Welcome to our platform! (Subject: Welcome)",
+        "Notification sent to device_token: New message received (App: ChatApp, Badge: 3)"
       ]);
     });
 

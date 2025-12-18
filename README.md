@@ -52,7 +52,7 @@ Short response questions can be found in the `src/short-response.md` file. Write
 
 **Instructions:** In the `src/1-notification.js` file, demonstrate **inheritance** and **polymorphism** by creating a `Notification` parent class and two child classes: `EmailNotification` and `PushNotification`.
 
-Each child class will override the `send()` method to return a different message — this is **polymorphism** in action!
+Each child class will extend the `send()` method to add additional information — this is **polymorphism** in action!
 
 ### Part 1: Notification class (parent)
 
@@ -61,10 +61,8 @@ Create a `Notification` class with the following:
 - **Instance Properties:**
   - `recipient` (String, public, set by the constructor)
   - `message` (String, public, set by the constructor)
-  - `timestamp` (Date, public, set by the constructor to `new Date()`)
 - **Instance Methods:**
-  - `send()` - returns `"Sending notification to {recipient}: {message}"`
-  - `getFormattedTimestamp()` - returns the timestamp formatted as `"MM/DD/YYYY"` (e.g., `new Date('2024-03-15')` becomes `"03/15/2024"`)
+  - `send()` - returns `"Notification sent to {recipient}: {message}"`
 
 Test your `Notification` class with the following example usage:
 
@@ -72,9 +70,7 @@ Test your `Notification` class with the following example usage:
 const notification = new Notification("user@example.com", "Hello!");
 console.log(notification.recipient); // "user@example.com"
 console.log(notification.message); // "Hello!"
-console.log(notification.timestamp); // Date object
-console.log(notification.send()); // "Sending notification to user@example.com: Hello!"
-console.log(notification.getFormattedTimestamp()); // "03/15/2024" (depends on current date)
+console.log(notification.send()); // "Notification sent to user@example.com: Hello!"
 ```
 
 ### Part 2: EmailNotification class (child)
@@ -84,16 +80,15 @@ Create an `EmailNotification` class that extends `Notification` with the followi
 - **Additional Instance Properties:**
   - `subject` (String, public, set by the constructor)
 - **Overridden Methods:**
-  - `send()` - returns `"Sending email to {recipient} with subject '{subject}': {message}"`
+  - `send()` - returns `"Notification sent to {recipient}: {message} (Subject: {subject})"`
 
 Test your `EmailNotification` class with the following example usage:
 
 ```js
 const email = new EmailNotification("user@example.com", "Your order has shipped!", "Order Update");
 console.log(email);
-// EmailNotification { recipient: "user@example.com", message: "Your order has shipped!", timestamp: Date, subject: "Order Update" }
-console.log(email.send()); // "Sending email to user@example.com with subject 'Order Update': Your order has shipped!"
-console.log(email.getFormattedTimestamp()); // Uses inherited method
+// EmailNotification { recipient: "user@example.com", message: "Your order has shipped!", subject: "Order Update" }
+console.log(email.send()); // "Notification sent to user@example.com: Your order has shipped! (Subject: Order Update)"
 ```
 
 ### Part 3: PushNotification class (child)
@@ -104,16 +99,16 @@ Create a `PushNotification` class that extends `Notification` with the following
   - `appName` (String, public, set by the constructor)
   - `badge` (Number, public, set by the constructor - represents notification count)
 - **Overridden Methods:**
-  - `send()` - returns `"Sending push from {appName} to {recipient}: {message} (Badge: {badge})"`
+  - `send()` - returns `"Notification sent to {recipient}: {message} (App: {appName}, Badge: {badge})"`
 
 Test your `PushNotification` class with the following example usage:
 
 ```js
 const push = new PushNotification("device_token_123", "You have a new message!", "ChatApp", 5);
 console.log(push);
-// PushNotification { recipient: "device_token_123", message: "You have a new message!", timestamp: Date, appName: "ChatApp", badge: 5 }
+// PushNotification { recipient: "device_token_123", message: "You have a new message!", appName: "ChatApp", badge: 5 }
 console.log(push.send()); 
-// "Sending push from ChatApp to device_token_123: You have a new message! (Badge: 5)"
+// "Notification sent to device_token_123: You have a new message! (App: ChatApp, Badge: 5)"
 ```
 
 ### Demonstrating Polymorphism
@@ -134,8 +129,8 @@ const test = () => {
 }
 /*
 Output:
-"Sending email to user@example.com with subject 'Welcome': Welcome to our platform!"
-"Sending push from ChatApp to device_token: New message received (Badge: 3)"
+"Notification sent to user@example.com: Welcome to our platform! (Subject: Welcome)"
+"Notification sent to device_token: New message received (App: ChatApp, Badge: 3)"
 */
 ```
 
